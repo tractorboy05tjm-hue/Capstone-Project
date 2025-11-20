@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Text Summarizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>📄 AI Text Summarizer</h1>
+            <p class="subtitle">Upload a TXT file to generate an AI-powered summary</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- File Upload Section -->
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon">📁</div>
+                        <p class="upload-text">Drag & Drop your TXT file here</p>
+                        <p class="upload-subtext">or</p>
+                        <button type="button" class="btn btn-secondary" id="browseBtn">Choose TXT File</button>
+                        <input type="file" id="fileInput" accept=".txt" hidden>
+                        <p class="file-hint">Maximum file size: 10MB</p>
+                    </div>
+                </div>
+
+                <!-- Selected File Display -->
+                <div class="selected-file" id="selectedFile" style="display: none;">
+                    <span class="file-name" id="fileName"></span>
+                    <button type="button" class="btn-remove" id="removeBtn">Remove</button>
+                </div>
+
+                <!-- Upload Button -->
+                <button type="button" class="btn btn-primary" id="uploadBtn" disabled>
+                    Upload & Summarize
+                </button>
+
+                <!-- Error Message -->
+                <div class="error-message" id="errorMessage" style="display: none;"></div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing your file and generating summary...</p>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <!-- Original Content -->
+                <section class="content-section">
+                    <h2>Original Text</h2>
+                    <div class="text-display" id="originalText"></div>
+                </section>
+
+                <!-- Summary Content -->
+                <section class="content-section">
+                    <div class="section-header">
+                        <h2>AI Summary</h2>
+                        <button type="button" class="btn btn-copy" id="copyBtn">
+                            Copy
+                        </button>
+                    </div>
+                    <div class="text-display summary-display" id="summaryText"></div>
+                    <div class="copy-success" id="copySuccess" style="display: none;">
+                        ✓ Copied to clipboard!
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by Groq LLM API</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
